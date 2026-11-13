@@ -1,0 +1,10 @@
+.cmp{max-width:980px;margin:0 auto;padding:16px}
+.form,.pick,.form2,.row,.views{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;margin:10px 0}
+.form label,.pick label,.form2 label{display:flex;flex-direction:column;font-size:.85rem;gap:2px}
+.form input,.pick select{padding:4px 6px}
+.stage{position:relative;width:100%;max-width:720px;aspect-ratio:1/1;background:#222;margin:8px 0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage #sw{position:absolute;left:0;right:0;bottom:-26px;width:100%}
+.views .on{outline:2px solid currentColor}
+#out{margin-bottom:40px}
+.stage{margin-bottom:34px}

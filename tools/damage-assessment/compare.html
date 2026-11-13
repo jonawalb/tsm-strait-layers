@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare imagery at coordinates | Strike Damage Record</title>
+<link rel="icon" type="image/png" href="../../shared/assets/favicon.png">
+<link rel="stylesheet" href="../../shared/css/tsm.css">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<main class="cmp">
+<p><a href="./">&larr; Strike Damage Record</a></p>
+<h1>Compare imagery at coordinates</h1>
+<p class="fine">Enter a place and two date windows. The page finds Sentinel-2 scenes (10 m per pixel), crops the same box from each, and highlights where pixels changed. It is a screening aid: cloud, haze, shadow, season and sun angle all create false change. Read both images yourself before grading anything.</p>
+
+<form id="f" class="card form">
+  <label>Latitude <input id="lat" type="number" step="any" required value="34.885"></label>
+  <label>Longitude <input id="lon" type="number" step="any" required value="51.585"></label>
+  <label>Half-width (km) <input id="km" type="number" step="0.1" min="0.3" max="10" value="1.5"></label>
+  <label>Before, from <input id="b0" type="date" required></label>
+  <label>to <input id="b1" type="date" required></label>
+  <label>After, from <input id="a0" type="date" required></label>
+  <label>to <input id="a1" type="date" required></label>
+  <label>Max cloud % <input id="cc" type="number" min="0" max="100" value="40"></label>
+  <button class="btn solid" type="submit">Find scenes</button>
+</form>
+<p id="msg" class="fine" role="status"></p>
+
+<div id="pick" class="card pick" hidden>
+  <label>Before scene <select id="bs"></select></label>
+  <label>After scene <select id="as"></select></label>
+  <button class="btn solid" id="go" type="button">Compare</button>
+</div>
+
+<section id="out" hidden>
+  <div class="views" role="group" aria-label="View">
+    <button class="btn sm on" data-v="swipe" type="button">Swipe</button>
+    <button class="btn sm" data-v="before" type="button">Before</button>
+    <button class="btn sm" data-v="after" type="button">After</button>
+    <button class="btn sm" data-v="diff" type="button">Change overlay</button>
+  </div>
+  <div class="stage" id="stage"><canvas id="cb"></canvas><canvas id="ca"></canvas><canvas id="cd"></canvas>
+    <input id="sw" type="range" min="0" max="100" value="50" aria-label="Swipe position"></div>
+  <div class="form2">
+    <label>Change threshold <input id="th" type="range" min="10" max="120" value="45"> <output id="tho">45</output></label>
+    <span id="stat" class="fine"></span>
+  </div>
+  <p id="meta" class="fine"></p>
+  <div class="row">
+    <button class="btn sm" id="rec" type="button">Download draft record (JSON)</button>
+    <button class="btn sm" id="png" type="button">Download panel (PNG)</button>
+  </div>
+  <p class="fine">Draft records are ungraded, unverified and internal. Add two independent sources and grade by eye before running <code>scripts/add_incident.py</code>. Contains modified Copernicus Sentinel data.</p>
+</section>
+</main>
+<script src="js/compare.js" type="module"></script>
+</body>
+</html>

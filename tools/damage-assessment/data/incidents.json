@@ -2,5 +2,201 @@
   "version": 1,
   "updated": "2026-11-13",
   "note": "Published incident records. Empty until a record passes review. Add records with scripts/add_incident.py and check with scripts/validate.py.",
-  "incidents": []
+  "incidents": [
+    {
+      "id": "arak-2025-06",
+      "title": "Arak / Khondab heavy-water reactor site, Iran",
+      "lat": 34.379,
+      "lon": 49.236,
+      "claimed_date": "2025-06-19",
+      "actor_reported": "Not reported",
+      "target_category": "energy",
+      "stated_target": "Pilot entry from the June 2025 Iran-Israel-US conflict list. Strike date and target are unchecked.",
+      "observed_result": "No visible change at 10 m. Coordinates and strike date unchecked.",
+      "grade": "no_visible_damage",
+      "confidence": "low",
+      "verification": "pending",
+      "before": {
+        "date": "2025-06-08",
+        "scene_id": "S2B_39SUU_20250608_0_L2A",
+        "image_url": "data/img/arak-2025-06_before.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "after": {
+        "date": "2025-06-28",
+        "scene_id": "S2B_39SUU_20250628_0_L2A",
+        "image_url": "data/img/arak-2025-06_after.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "sources": [],
+      "geolocation_basis": "Unchecked: coordinates from memory, not matched to a named source.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": true,
+      "actor_verified": "Not verified",
+      "revisions": [
+        {
+          "date": "2026-11-13",
+          "change": "Created from a Sentinel-2 screening pass. Ungraded by a second analyst.",
+          "by": "TSM"
+        }
+      ]
+    },
+    {
+      "id": "evin-2025-06",
+      "title": "Evin prison area, Tehran",
+      "lat": 35.795,
+      "lon": 51.388,
+      "claimed_date": "2025-06-23",
+      "actor_reported": "Not reported",
+      "target_category": "government",
+      "stated_target": "Pilot entry from the June 2025 Iran-Israel-US conflict list. Strike date and target are unchecked.",
+      "observed_result": "Prison not identified in the crop; a dark hillside patch is unattributed. Coordinates unchecked.",
+      "grade": "inconclusive",
+      "confidence": "low",
+      "verification": "pending",
+      "before": {
+        "date": "2025-06-05",
+        "scene_id": "S2B_39SWV_20250605_0_L2A",
+        "image_url": "data/img/evin-2025-06_before.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "after": {
+        "date": "2025-06-30",
+        "scene_id": "S2C_39SWV_20250630_0_L2A",
+        "image_url": "data/img/evin-2025-06_after.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "sources": [],
+      "geolocation_basis": "Unchecked: coordinates from memory, not matched to a named source.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": true,
+      "actor_verified": "Not verified",
+      "revisions": [
+        {
+          "date": "2026-11-13",
+          "change": "Created from a Sentinel-2 screening pass. Ungraded by a second analyst.",
+          "by": "TSM"
+        }
+      ]
+    },
+    {
+      "id": "fordow-2025-06",
+      "title": "Fordow enrichment site, Iran",
+      "lat": 34.885,
+      "lon": 51.585,
+      "claimed_date": "2025-06-22",
+      "actor_reported": "Not reported",
+      "target_category": "military",
+      "stated_target": "Pilot entry from the June 2025 Iran-Israel-US conflict list. Strike date and target are unchecked.",
+      "observed_result": "Underground site; 10 m imagery cannot show it. Before scene has cloud shadow and the after scene is hazy. Coordinates unchecked.",
+      "grade": "inconclusive",
+      "confidence": "low",
+      "verification": "pending",
+      "before": {
+        "date": "2025-06-10",
+        "scene_id": "S2C_39SWU_20250610_0_L2A",
+        "image_url": "data/img/fordow-2025-06_before.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "after": {
+        "date": "2025-06-30",
+        "scene_id": "S2C_39SWU_20250630_0_L2A",
+        "image_url": "data/img/fordow-2025-06_after.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "sources": [],
+      "geolocation_basis": "Unchecked: coordinates from memory, not matched to a named source.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": true,
+      "actor_verified": "Not verified",
+      "revisions": [
+        {
+          "date": "2026-11-13",
+          "change": "Created from a Sentinel-2 screening pass. Ungraded by a second analyst.",
+          "by": "TSM"
+        }
+      ]
+    },
+    {
+      "id": "natanz-2025-06",
+      "title": "Natanz enrichment site, Iran",
+      "lat": 33.724,
+      "lon": 51.727,
+      "claimed_date": "2025-06-22",
+      "actor_reported": "Not reported",
+      "target_category": "energy",
+      "stated_target": "Pilot entry from the June 2025 Iran-Israel-US conflict list. Strike date and target are unchecked.",
+      "observed_result": "Screening found 0.1% pixel change. Underground halls are not visible at 10 m, so this is not evidence of no damage.",
+      "grade": "no_visible_damage",
+      "confidence": "low",
+      "verification": "pending",
+      "before": {
+        "date": "2025-06-07",
+        "scene_id": "S2C_39SWT_20250607_0_L2A",
+        "image_url": "data/img/natanz-2025-06_before.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "after": {
+        "date": "2025-06-27",
+        "scene_id": "S2C_39SWT_20250627_0_L2A",
+        "image_url": "data/img/natanz-2025-06_after.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "sources": [],
+      "geolocation_basis": "Unchecked: coordinates from memory, not matched to a named source.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": true,
+      "actor_verified": "Not verified",
+      "revisions": [
+        {
+          "date": "2026-11-13",
+          "change": "Created from a Sentinel-2 screening pass. Ungraded by a second analyst.",
+          "by": "TSM"
+        }
+      ]
+    },
+    {
+      "id": "shahran-2025-06",
+      "title": "Tank farm near Shahran fuel depot, Tehran (not confirmed as the depot)",
+      "lat": 35.782,
+      "lon": 51.299,
+      "claimed_date": "2025-06-15",
+      "actor_reported": "Not reported",
+      "target_category": "energy",
+      "stated_target": "Pilot entry from the June 2025 Iran-Israel-US conflict list. Strike date and target are unchecked.",
+      "observed_result": "Four tanks appear dark in the after image. Site identity as the Shahran depot is not confirmed.",
+      "grade": "possible_damage",
+      "confidence": "low",
+      "verification": "pending",
+      "before": {
+        "date": "2025-06-12",
+        "scene_id": "S2A_39SWV_20250612_1_L2A",
+        "image_url": "data/img/shahran-2025-06_before.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "after": {
+        "date": "2025-06-30",
+        "scene_id": "S2C_39SWV_20250630_0_L2A",
+        "image_url": "data/img/shahran-2025-06_after.jpg",
+        "sensor": "Sentinel-2 L2A"
+      },
+      "sources": [],
+      "geolocation_basis": "Unchecked: coordinates from memory, not matched to a named source.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": true,
+      "actor_verified": "Not verified",
+      "revisions": [
+        {
+          "date": "2026-11-13",
+          "change": "Created from a Sentinel-2 screening pass. Ungraded by a second analyst.",
+          "by": "TSM"
+        }
+      ]
+    }
+  ]
 }
