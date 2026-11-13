@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "updated": "2026-11-13",
+  "note": "Published incident records. Empty until a record passes review. Add records with scripts/add_incident.py and check with scripts/validate.py.",
+  "incidents": []
+}

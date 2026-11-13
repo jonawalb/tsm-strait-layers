@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strike Damage Assessment | Taiwan Security Monitor</title>
+<meta name="description" content="A public record of what before-and-after satellite images show at the sites of reported military strikes, graded on one scale for every country that acts.">
+<link rel="icon" type="image/png" href="../../shared/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../shared/css/tsm.css">
+<link rel="stylesheet" href="damage-assessment.css">
+<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<header id="tsm-head"></header>
+
+<div class="banners" id="banners"></div>
+
+<div class="limits card" role="note" aria-label="Limits of this record">
+  <p><b>Read this first.</b> Images are Sentinel-2 at 10 m per pixel: a car is a single pixel, and a small building is a few. They are optical, so cloud and smoke block the view. If no damage is visible, that does not mean nothing was damaged. Every entry documents effects after the fact. This page has no live data and makes no forecasts.</p>
+</div>
+
+<main class="layout">
+  <div class="stage">
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="group" aria-label="Map of documented incidents. Drag to pan, Control or Command and scroll to zoom, arrow keys to pan when the map has focus." tabindex="0"></svg>
+      <div class="toolbar" role="group" aria-label="Map zoom">
+        <button type="button" class="btn sm" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="btn sm" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="btn sm" id="zoom-reset">Reset view</button>
+      </div>
+      <div class="empty-map" id="empty-map" hidden></div>
+      <div class="legend" id="legend" aria-label="Damage grades"></div>
+    </div>
+    <p class="maphint fine">Drag to pan. Pinch, or hold Control or Command and scroll, to zoom. Tab to a marker and press Enter to open it.</p>
+
+    <div class="card timebar">
+      <div class="tb-head">
+        <button type="button" class="btn solid" id="play" aria-pressed="false">Play</button>
+        <label class="slider tb-slider" for="tslider">
+          <span class="sl-h"><span>Show incidents up to</span><output id="tout" for="tslider">All dates</output></span>
+          <input type="range" id="tslider" min="0" max="0" step="1" value="0">
+        </label>
+        <button type="button" class="btn sm" id="tall">All dates</button>
+      </div>
+      <svg id="timeline" class="timeline" role="img" aria-label="Incidents by claimed date"></svg>
+    </div>
+
+    <section class="card detail-card" id="detail-card" hidden aria-labelledby="detail-h">
+      <div class="detail-head">
+        <h2 id="detail-h" class="eyebrow">Incident detail</h2>
+        <button type="button" class="btn sm" id="detail-close">Close</button>
+      </div>
+      <div id="detail" class="detail-body"></div>
+    </section>
+  </div>
+
+  <aside class="panel" aria-label="Filters and incident list">
+    <div class="sec">
+      <p class="eyebrow" id="regions-h">Region</p>
+      <div class="regions" id="regions" role="group" aria-labelledby="regions-h"></div>
+    </div>
+    <div class="sec">
+      <p class="eyebrow">Filters</p>
+      <div id="filters" class="filters"></div>
+    </div>
+    <div class="sec list-sec">
+      <div class="list-head">
+        <p class="eyebrow" id="list-count" aria-live="polite">Incidents</p>
+        <div class="exports">
+          <button type="button" class="btn sm" id="csv">CSV</button>
+          <button type="button" class="btn sm" id="json">JSON</button>
+          <button type="button" class="btn sm" id="copy-link">Copy link</button>
+        </div>
+      </div>
+      <p class="fine" id="export-note" aria-live="polite">Exports hold the incidents shown, in this view.</p>
+      <ul class="inc-list" id="list" aria-label="Incidents matching the filters"></ul>
+    </div>
+  </aside>
+</main>
+
+<section class="stats-wrap" aria-labelledby="stats-h">
+  <h2 id="stats-h">Totals for the incidents shown</h2>
+  <div id="stats"></div>
+</section>
+
+<section class="below">
+  <div class="col">
+    <h2>How to read this</h2>
+    <p>Each marker is one site where a military strike was reported. Its shape and label give the grade: what the before and after satellite images show at that site. Color repeats the grade but never carries it alone.</p>
+    <ul class="grade-key" id="grade-key"></ul>
+    <p>The same criteria apply to every country. A grade describes the images only. It does not say who acted, whether a strike was lawful, or how many people were hurt.</p>
+    <p>Some sites are marked sensitive. In the public view their location is rounded to a tenth of a degree (about 11 km) and drawn as a square, and their images are withheld.</p>
+    <p>Open an incident to compare the images with the slider and to see sources, dates and revisions. Use the time slider to replay incidents by claimed date. The link in your address bar keeps your filters, region and selected incident.</p>
+  </div>
+  <div class="col" id="methods">
+    <h2>Method</h2>
+    <h3>Grades</h3>
+    <p>Each site gets one grade from its before and after images, on the five-step scale below. Analysts compare the same footprint in both images and record what changed in plain words.</p>
+    <div class="tablewrap"><table class="criteria"><thead><tr><th scope="col">Grade</th><th scope="col">What the images show</th><th scope="col">What would change it</th></tr></thead><tbody id="grade-criteria"></tbody></table></div>
+    <p>Confidence says how clearly the images support the grade. Cloud, haze, a long gap between images or a site smaller than a few pixels lowers it.</p>
+    <h3>Verification</h3>
+    <p>The public view shows a record only when it is verified: at least two independent sources, meaning two different publishers, report a strike at that place and date. Records that are pending, unverified or retracted stay in the internal view.</p>
+    <h3>Limits</h3>
+    <p>Sentinel-2 images are 10 m per pixel. A house is a few pixels, and interior damage, small craters and vehicles do not show. The sensor is optical: cloud, smoke and haze block it, and it cannot see at night. Absence of visible damage is not absence of damage.</p>
+    <h3>Safeguards</h3>
+    <ul class="safeguards">
+      <li>After the fact only. A record is added after the after image exists and has been checked. There is no live feed.</li>
+      <li>Nothing forward-looking. No planned or predicted strikes, no aim points and no notes on what a site would be worth striking.</li>
+      <li>One standard for every actor. The grading criteria, verification rule and display rules are the same whoever acted; the code has no rule that depends on the actor.</li>
+      <li>Pixels never decide who acted, why, or who was there. The reported actor comes from sources. An actor is marked verified only when an independent source confirms it. Nearby civilian objects come from open map data, each with its source and date.</li>
+      <li>Withholding. A site is marked sensitive when an exact location could put people at risk. The public view rounds it to 0.1 degree, draws an area and withholds its images and nearby objects. Images sharper than Sentinel-2 that show people or plates are blurred or left out.</li>
+      <li>Internal fields, such as analyst names, notes and leads not yet public, never appear in the public view.</li>
+    </ul>
+    <h3>Imagery and map credits</h3>
+    <ul class="src">
+      <li>Sentinel-2 images: Contains modified Copernicus Sentinel data, with the year of each scene on the record. Scene IDs and dates are listed for every image.</li>
+      <li>Basemap: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> 1:50m countries, public domain.</li>
+    </ul>
+  </div>
+</section>
+
+<footer id="tsm-foot"></footer>
+<script type="module">
+  import { mountChrome } from '../../shared/js/chrome.js';
+  mountChrome({ title: 'Strike Damage Assessment', sub: 'What before-and-after satellite images show at the sites of reported military strikes, on one scale for every country.', category: 'Public explainers' });
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

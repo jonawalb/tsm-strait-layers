@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updated": "2026-11-13",
+  "synthetic": true,
+  "note": "SYNTHETIC TEST DATA. Three made-up records at fictional places in open ocean, with drawn test images and example.org sources. Nothing here happened. Loaded only with ?demo=1.",
+  "incidents": [
+    {
+      "id": "synthetic-alpha",
+      "title": "Test Point Alpha (fictional platform, open South Pacific)",
+      "lat": -8.137,
+      "lon": -120.262,
+      "claimed_date": "2025-03-14",
+      "actor_reported": "Test Actor 1",
+      "actor_verified": "Test Actor 1",
+      "target_category": "synthetic-test",
+      "stated_target": "Synthetic statement: Test Actor 1 said it struck a test platform.",
+      "observed_result": "Synthetic: the drawn test block is gone from the after image.",
+      "grade": "destroyed",
+      "confidence": "high",
+      "verification": "verified",
+      "before": { "date": "2025-03-09", "scene_id": "SYNTHETIC-A-BEFORE", "image_url": "data/demo-img/alpha_before.svg", "sensor": "Synthetic drawing (not imagery)" },
+      "after": { "date": "2025-03-19", "scene_id": "SYNTHETIC-A-AFTER", "image_url": "data/demo-img/alpha_after.svg", "sensor": "Synthetic drawing (not imagery)" },
+      "sources": [
+        { "title": "Synthetic source A1", "publisher": "Example Publisher One", "url": "https://example.org/synthetic/alpha-1", "date": "2025-03-15" },
+        { "title": "Synthetic source A2", "publisher": "Example Publisher Two", "url": "https://example.org/synthetic/alpha-2", "date": "2025-03-16" }
+      ],
+      "geolocation_basis": "Synthetic: coordinates chosen in open ocean for testing. No real geolocation.",
+      "nearby_civilian_objects": [
+        { "name": "Fictional supply buoy", "type": "synthetic-test", "distance_m": 2400, "source": "Synthetic", "date": "2025-03-01" }
+      ],
+      "tier": "public",
+      "sensitive": true,
+      "revisions": [
+        { "date": "2025-03-20", "change": "Created (synthetic test record).", "by": "test" },
+        { "date": "2025-04-02", "change": "Grade raised from Damaged to Destroyed after a second synthetic after-image.", "by": "test" }
+      ],
+      "reviewed_date": "2025-04-02",
+      "analyst": "test",
+      "notes": "Internal note on a synthetic record. Shows only with ?view=internal.",
+      "synthetic": true
+    },
+    {
+      "id": "synthetic-bravo",
+      "title": "Test Point Bravo (fictional pier, open South Atlantic)",
+      "lat": -30.0,
+      "lon": -20.0,
+      "claimed_date": "2025-06-02",
+      "actor_reported": "Test Actor 2",
+      "actor_verified": null,
+      "target_category": "synthetic-test",
+      "stated_target": "Synthetic statement: a source said a test pier was hit.",
+      "observed_result": "Synthetic: a dark patch appears beside the drawn pier. The pier outline is unchanged.",
+      "grade": "possible_damage",
+      "confidence": "medium",
+      "verification": "verified",
+      "before": { "date": "2025-05-28", "scene_id": "SYNTHETIC-B-BEFORE", "image_url": "data/demo-img/bravo_before.svg", "sensor": "Synthetic drawing (not imagery)" },
+      "after": { "date": "2025-06-07", "scene_id": "SYNTHETIC-B-AFTER", "image_url": "data/demo-img/bravo_after.svg", "sensor": "Synthetic drawing (not imagery)" },
+      "sources": [
+        { "title": "Synthetic source B1", "publisher": "Example Publisher Three", "url": "https://example.org/synthetic/bravo-1", "date": "2025-06-03" },
+        { "title": "Synthetic source B2", "publisher": "Example Publisher Four", "url": "https://example.org/synthetic/bravo-2", "date": "2025-06-04" },
+        { "title": "Synthetic internal lead B3", "publisher": "Example Publisher Five", "url": "https://example.org/synthetic/bravo-3", "date": "2025-06-05", "tier": "internal" }
+      ],
+      "geolocation_basis": "Synthetic: coordinates chosen in open ocean for testing. No real geolocation.",
+      "nearby_civilian_objects": [
+        { "name": "Fictional fishing hut", "type": "synthetic-test", "distance_m": 650, "source": "Synthetic", "date": "2025-05-01" },
+        { "name": "Fictional shelter (internal only)", "type": "synthetic-test", "distance_m": 300, "source": "Synthetic", "date": "2025-05-01", "tier": "internal" }
+      ],
+      "tier": "public",
+      "sensitive": false,
+      "revisions": [
+        { "date": "2025-06-08", "change": "Created (synthetic test record).", "by": "test" }
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "synthetic-charlie",
+      "title": "Test Point Charlie (fictional mast, open Indian Ocean)",
+      "lat": -30.0,
+      "lon": 85.0,
+      "claimed_date": "2025-09-21",
+      "actor_reported": "Not reported",
+      "actor_verified": null,
+      "target_category": "synthetic-test",
+      "stated_target": "Synthetic: no statement.",
+      "observed_result": "Synthetic: no usable after image yet.",
+      "grade": "inconclusive",
+      "confidence": "low",
+      "verification": "pending",
+      "before": { "date": "2025-09-15", "scene_id": "SYNTHETIC-C-BEFORE", "image_url": "data/demo-img/charlie_before.svg", "sensor": "Synthetic drawing (not imagery)" },
+      "after": { "date": "2025-09-26", "scene_id": null, "image_url": null, "sensor": null },
+      "sources": [
+        { "title": "Synthetic source C1", "publisher": "Example Publisher Six", "url": "https://example.org/synthetic/charlie-1", "date": "2025-09-22" }
+      ],
+      "geolocation_basis": "Synthetic: coordinates chosen in open ocean for testing. No real geolocation.",
+      "nearby_civilian_objects": [],
+      "tier": "internal",
+      "sensitive": false,
+      "revisions": [
+        { "date": "2025-09-27", "change": "Created (synthetic test record). Needs a second source and a clear after image.", "by": "test" }
+      ],
+      "synthetic": true
+    }
+  ]
+}

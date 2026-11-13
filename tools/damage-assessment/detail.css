@@ -1,0 +1,87 @@
+/* Incident detail panel (js/detail.js). Tokens only; every class starts with da-. */
+
+.da-detail { display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.45; color: var(--ink); min-width: 0; }
+.da-detail h3 { font-family: var(--display); font-weight: 600; font-size: 16px; margin: 0 0 6px; }
+.da-detail p { margin: 0 0 6px; }
+.da-detail code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.da-muted { color: var(--muted); }
+.da-k { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 6px 0 2px; }
+.da-sec { border-top: 1px solid var(--rule); padding-top: 12px; }
+
+/* Grade glyphs: shape and label carry the grade, color adds to it */
+.da-detail .glyph { flex: none; vertical-align: -2px; stroke: var(--ink); stroke-width: .8; }
+.da-detail .glyph.g-none { fill: var(--good); }
+.da-detail .glyph.g-possible { fill: var(--warn); }
+.da-detail .glyph.g-damaged { fill: var(--accent); }
+.da-detail .glyph.g-destroyed { fill: var(--bad); }
+.da-detail .glyph.g-inconclusive { fill: var(--faint); }
+
+.da-synth { border: 2px dashed var(--warn); border-radius: 4px; padding: 8px 10px; background: var(--chip); color: var(--ink); }
+.da-synth b { color: var(--warn); }
+.da-title { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.2; margin: 2px 0 8px; overflow-wrap: anywhere; }
+.da-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px; }
+.da-grade b { font-family: var(--display); font-size: 18px; }
+.da-badge { font-family: var(--mono); font-size: 11px; padding: 1px 7px; border-radius: 9px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); white-space: nowrap; }
+.da-ver[data-v="verified"] { border-color: var(--good); }
+.da-ver[data-v="retracted"] { border-color: var(--bad); text-decoration: line-through; }
+.da-ver[data-v="pending"], .da-ver[data-v="unverified"] { border-style: dashed; border-color: var(--warn); }
+.da-gdef { font-size: 13px; }
+
+.da-facts { margin: 6px 0; display: grid; gap: 4px; }
+.da-facts > div { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: 8px; }
+.da-facts dt { color: var(--muted); font-size: 12.5px; }
+.da-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .da-facts > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Before/after compare */
+.da-cmp { --v: 50%; }
+.da-frame { position: relative; aspect-ratio: 1; width: min(100%, 70vh, 560px); margin-inline: auto; overflow: hidden; border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--sea); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.da-frame:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.da-lyr { position: absolute; inset: 0; }
+.da-lyr img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.da-aft { clip-path: inset(0 0 0 var(--v)); }
+.da-bar { position: absolute; top: 0; bottom: 0; left: var(--v); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .6); pointer-events: none; z-index: 2; }
+.da-knob { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgb(0 0 0 / .5); }
+.da-knob::before, .da-knob::after { content: ""; position: absolute; top: 8px; border: 5px solid transparent; }
+.da-knob::before { left: 1px; border-right-color: #14201a; }
+.da-knob::after { right: 1px; border-left-color: #14201a; }
+/* Image labels sit on imagery, so they use fixed light-on-dark for legibility in both themes */
+.da-tag { position: absolute; top: 6px; z-index: 1; font: 600 11px var(--mono); color: #fff; background: rgb(0 0 0 / .62); padding: 2px 6px; border-radius: 2px; pointer-events: none; }
+.da-bef .da-tag { left: 6px; }
+.da-aft .da-tag { right: 6px; }
+.da-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px;
+  text-align: center; font-size: 13px; color: var(--muted); background: repeating-linear-gradient(45deg, var(--chip) 0 10px, var(--panel) 10px 20px); }
+.da-ph span { background: var(--panel); padding: 3px 8px; border-radius: 3px; }
+.da-ph-solo { position: static; min-height: 160px; border: 1px solid var(--rule); border-radius: 3px; }
+.da-cmp[data-mode="swipe"] .da-bef .da-ph { right: calc(100% - var(--v)); }
+.da-cmp[data-mode="swipe"] .da-aft .da-ph { left: var(--v); }
+
+.da-cmp[data-mode="sbs"] .da-frame { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; cursor: default; background: transparent; border: 0; touch-action: auto; }
+.da-cmp[data-mode="sbs"] .da-lyr { position: relative; aspect-ratio: 1; clip-path: none; border: 1px solid var(--rule); border-radius: 3px; background: var(--sea); overflow: hidden; }
+.da-cmp[data-mode="sbs"] .da-aft .da-tag { right: auto; left: 6px; }
+.da-cmp[data-mode="sbs"] .da-bar { display: none; }
+@media (max-width: 420px) { .da-cmp[data-mode="sbs"] .da-frame { grid-template-columns: 1fr; } }
+
+.da-cmpctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 4px; }
+.da-cmpctl .btn { color: var(--ink); }
+.da-cmpctl .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.da-credit { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; }
+.da-limits { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--warn); background: var(--chip); font-size: 13px; border-radius: 0 3px 3px 0; }
+
+.da-cv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.da-cv > div { border: 1px solid var(--rule); border-radius: 3px; padding: 6px 9px; background: var(--panel); }
+@media (max-width: 520px) { .da-cv { grid-template-columns: 1fr; } }
+
+.da-list { margin: 0 0 6px; padding-left: 20px; display: grid; gap: 6px; }
+.da-list li { overflow-wrap: anywhere; }
+.da-list li > .da-muted { display: block; font-size: 12.5px; }
+.da-list a { color: var(--blue); }
+.da-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.da-rev li .num { font-family: var(--mono); font-size: 12px; margin-right: 4px; }
+.da-int-pill { color: var(--warn); }
+.da-internal { border: 1px dashed var(--warn); border-radius: 4px; padding: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .da-detail *, .da-detail *::before, .da-detail *::after { transition: none !important; animation: none !important; }
+}

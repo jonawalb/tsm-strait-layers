@@ -1,0 +1,53 @@
+/* Summary statistics (js/stats.js). Tokens only; every class starts with da-. */
+
+.da-stats { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45; color: var(--ink); min-width: 0; }
+.da-stats h3 { font-family: var(--display); font-weight: 600; font-size: 16px; margin: 0 0 6px; }
+.da-stats p { margin: 0 0 4px; }
+.da-stats .da-muted { color: var(--muted); }
+.da-stats .glyph { flex: none; vertical-align: -2px; stroke: var(--ink); stroke-width: .8; }
+.da-stats .glyph.g-none { fill: var(--good); }
+.da-stats .glyph.g-possible { fill: var(--warn); }
+.da-stats .glyph.g-damaged { fill: var(--accent); }
+.da-stats .glyph.g-destroyed { fill: var(--bad); }
+.da-stats .glyph.g-inconclusive { fill: var(--faint); }
+
+.da-stats .da-synth { border: 2px dashed var(--warn); border-radius: 4px; padding: 8px 10px; background: var(--chip); }
+.da-stats .da-synth b { color: var(--warn); }
+.da-stot { font-family: var(--display); font-size: 18px; font-weight: 600; }
+.da-stot .num { font-size: 26px; margin-right: 4px; }
+.da-snote { font-size: 12.5px; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 8px; }
+.da-ssec { border-top: 1px solid var(--rule); padding-top: 10px; }
+
+.da-empty { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 18px 14px; border: 1px dashed var(--rule); border-radius: 4px; background: var(--panel); }
+.da-empty b { font-family: var(--display); font-size: 18px; }
+.da-empty span { font-size: 13px; color: var(--muted); }
+
+.da-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.da-bars li { display: grid; grid-template-columns: minmax(96px, 42%) 1fr 2.6em; align-items: center; gap: 8px; }
+.da-bl { display: flex; align-items: center; gap: 6px; font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.da-bt { height: 10px; background: var(--chip); border-radius: 2px; overflow: hidden; }
+.da-bf { display: block; height: 100%; background: var(--brand-ink); border-radius: 2px; }
+.da-bf.g-none { background: var(--good); }
+.da-bf.g-possible { background: var(--warn); }
+.da-bf.g-damaged { background: var(--accent); }
+.da-bf.g-destroyed { background: var(--bad); }
+.da-bf.g-inconclusive { background: var(--faint); }
+.da-bn { text-align: right; font-family: var(--mono); font-size: 13px; }
+
+.da-cum { display: block; width: 100%; max-width: 520px; height: auto; }
+.da-cum .da-grid { stroke: var(--rule); stroke-width: 1; }
+.da-cum .da-axl { stroke: var(--axis-line); stroke-width: 1; }
+.da-cum .da-ax { font: var(--axis-font); fill: var(--axis-ink); }
+.da-cum .da-cuml { fill: none; stroke: var(--brand-ink); stroke-width: 2; stroke-linejoin: round; }
+.da-cum .da-cuma { fill: var(--brand-ink); opacity: .1; }
+.da-cum .da-cumd { fill: var(--panel); stroke: var(--brand-ink); stroke-width: 1.5; }
+
+.da-reg { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.da-reg li { border: 1px solid var(--rule); border-radius: 3px; padding: 6px 9px; background: var(--panel); }
+.da-reg .num { font-family: var(--mono); }
+.da-rgs { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; }
+.da-rg { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .da-stats *, .da-stats *::before, .da-stats *::after { transition: none !important; animation: none !important; }
+}

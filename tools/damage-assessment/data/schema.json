@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tools/damage-assessment/data/schema.json",
+  "title": "Strike Damage Assessment data file",
+  "description": "One file holds a list of incident records. Checked by scripts/validate.py, which also applies the rules JSON Schema cannot express (two independent sources for verified records, image dates around the claimed date, no future dates, synthetic flags).",
+  "type": "object",
+  "required": ["version", "updated", "incidents"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "synthetic": { "type": "boolean", "description": "true only in demo.json. Every record in a synthetic file must also be synthetic." },
+    "note": { "type": "string" },
+    "incidents": { "type": "array", "items": { "$ref": "#/$defs/incident" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "tier": { "type": "string", "enum": ["public", "internal"] },
+    "scene": {
+      "type": "object",
+      "required": ["date"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "scene_id": { "type": ["string", "null"] },
+        "image_url": { "type": ["string", "null"], "description": "Absolute http(s) URL or a path relative to the tool folder. Empty or null: the page shows a placeholder." },
+        "sensor": { "type": ["string", "null"], "description": "For example Sentinel-2A. A Sentinel sensor adds the Copernicus credit line." }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["title", "publisher", "url", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1, "description": "Used to judge independence: two sources from one publisher count once." },
+        "url": { "$ref": "#/$defs/url" },
+        "date": { "$ref": "#/$defs/date" },
+        "tier": { "$ref": "#/$defs/tier" }
+      }
+    },
+    "civilian_object": {
+      "type": "object",
+      "required": ["name", "type", "distance_m", "source", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "distance_m": { "type": "number", "minimum": 0 },
+        "source": { "type": "string", "minLength": 1, "description": "Open data the object comes from, e.g. OpenStreetMap. Never inferred from pixels." },
+        "date": { "$ref": "#/$defs/date" },
+        "tier": { "$ref": "#/$defs/tier" }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": ["date", "change"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "change": { "type": "string", "minLength": 1 },
+        "by": { "type": "string", "description": "Internal only. Never shown in the public view." }
+      }
+    },
+    "incident": {
+      "type": "object",
+      "required": ["id", "title", "lat", "lon", "claimed_date", "actor_reported", "actor_verified", "target_category",
+        "stated_target", "observed_result", "grade", "confidence", "verification", "before", "after", "sources",
+        "geolocation_basis", "nearby_civilian_objects", "tier", "sensitive", "revisions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "claimed_date": { "$ref": "#/$defs/date" },
+        "actor_reported": { "type": "string", "minLength": 1, "description": "Who the sources say acted. Use 'Not reported' if none." },
+        "actor_verified": { "type": ["string", "null"], "description": "Only when an independent source confirms it. Never from imagery." },
+        "target_category": { "type": "string", "enum": ["residential", "commercial", "industrial", "energy", "transport", "port", "airfield", "communications", "water", "agricultural", "medical", "education", "religious", "cultural", "government", "military", "mixed", "unknown", "synthetic-test"] },
+        "stated_target": { "type": "string", "description": "What the acting party or a source said was struck. Quote or paraphrase with the source." },
+        "observed_result": { "type": "string", "description": "What the imagery shows, in plain words." },
+        "grade": { "type": "string", "enum": ["no_visible_damage", "possible_damage", "damaged", "destroyed", "inconclusive"] },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "verification": { "type": "string", "enum": ["verified", "pending", "unverified", "retracted"] },
+        "before": { "$ref": "#/$defs/scene" },
+        "after": { "$ref": "#/$defs/scene" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "geolocation_basis": { "type": "string", "minLength": 1 },
+        "nearby_civilian_objects": { "type": "array", "items": { "$ref": "#/$defs/civilian_object" } },
+        "tier": { "$ref": "#/$defs/tier" },
+        "sensitive": { "type": "boolean", "description": "true: the public view rounds the location to 0.1 degree, draws an area and withholds the imagery." },
+        "revisions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/revision" } },
+        "region": { "type": "string", "description": "Optional summary region id; otherwise the page assigns one from the region boxes." },
+        "reviewed_date": { "$ref": "#/$defs/date" },
+        "analyst": { "type": "string", "description": "Internal only." },
+        "notes": { "type": "string", "description": "Internal only." },
+        "synthetic": { "type": "boolean" }
+      }
+    }
+  }
+}

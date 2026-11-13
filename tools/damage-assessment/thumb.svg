@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#f2f2ee"/>
+  <rect x="24" y="24" width="592" height="272" rx="6" fill="#e9e4d4" stroke="#d3d6cd" stroke-width="2"/>
+  <path d="M24 230C120 214 200 250 300 232C400 214 500 244 616 226V290C616 293 613 296 610 296H30C27 296 24 293 24 290Z" fill="#d6e1e1"/>
+  <g fill="none" stroke="#c9c1a8" stroke-width="10">
+    <path d="M25 150H615"/><path d="M170 25V230"/><path d="M470 25V226"/>
+  </g>
+  <g fill="#97a197">
+    <rect x="52" y="52" width="44" height="32" rx="2"/><rect x="108" y="52" width="40" height="32" rx="2"/>
+    <rect x="52" y="98" width="96" height="34" rx="2"/><rect x="194" y="52" width="70" height="40" rx="2"/>
+    <rect x="276" y="52" width="40" height="40" rx="2"/><rect x="194" y="104" width="122" height="30" rx="2"/>
+    <rect x="52" y="168" width="96" height="40" rx="2"/><rect x="194" y="168" width="54" height="40" rx="2"/>
+    <rect x="260" y="168" width="56" height="40" rx="2"/>
+  </g>
+  <g fill="#97a197">
+    <rect x="338" y="52" width="58" height="40" rx="2"/><rect x="494" y="52" width="48" height="32" rx="2"/>
+    <rect x="554" y="52" width="40" height="32" rx="2"/><rect x="494" y="98" width="100" height="34" rx="2"/>
+    <rect x="338" y="168" width="58" height="40" rx="2"/><rect x="494" y="168" width="100" height="40" rx="2"/>
+  </g>
+  <g fill="#7f8a83" opacity=".55"><path d="M410 52H456V92H430L418 78Z"/><path d="M338 104H420L396 134H338Z"/><path d="M410 168H456V208H422Z"/></g>
+  <g fill="none" stroke="#14201a" stroke-width="2" stroke-dasharray="5 5" opacity=".5"><rect x="410" y="52" width="46" height="40"/><rect x="338" y="104" width="118" height="30"/><rect x="410" y="168" width="46" height="40"/></g>
+  <line x1="326" y1="24" x2="326" y2="296" stroke="#fbfbf8" stroke-width="5"/>
+  <line x1="326" y1="24" x2="326" y2="296" stroke="#14201a" stroke-width="1.5"/>
+  <circle cx="326" cy="160" r="17" fill="#fbfbf8" stroke="#14201a" stroke-width="2"/>
+  <path d="M319 153L312 160L319 167M333 153L340 160L333 167" fill="none" stroke="#14201a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Georgia, serif" font-weight="700" font-size="22" fill="#14201a">
+    <rect x="40" y="248" width="90" height="34" rx="4" fill="#fbfbf8"/><text x="52" y="273">Before</text>
+    <rect x="520" y="248" width="80" height="34" rx="4" fill="#fbfbf8"/><text x="532" y="273">After</text>
+  </g>
+  <g transform="translate(24 316)">
+    <rect width="592" height="60" rx="6" fill="#fbfbf8" stroke="#d3d6cd"/>
+    <g transform="translate(70 30) scale(2.6)" stroke="#fbfbf8" stroke-width=".6">
+      <path d="M4.6 0A4.6 4.6 0 1 1 -4.6 0A4.6 4.6 0 1 1 4.6 0Z" fill="#0c8474"/>
+    </g>
+    <g transform="translate(183 30) scale(2.6)"><path d="M0 -5.2L5 4H-5Z" fill="#a88000"/></g>
+    <g transform="translate(296 30) scale(2.6)"><path d="M-4.3 -4.3H4.3V4.3H-4.3Z" fill="#e8753a"/></g>
+    <g transform="translate(409 30) scale(2.6)"><path d="M-5 -3L-3 -5L0 -2L3 -5L5 -3L2 0L5 3L3 5L0 2L-3 5L-5 3L-2 0Z" fill="#b3261e"/></g>
+    <g transform="translate(522 30) scale(2.6)"><path d="M0 -5.4L5.4 0L0 5.4L-5.4 0Z" fill="#7f8a83"/></g>
+  </g>
+</svg>
