@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../shared/js/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taiwan Defense Budget Tracker | Taiwan Security Monitor</title>
+<meta name="description" content="Taiwan's defense money from proposal to spending, 2019 to 2027: what the cabinet asked for, what the Legislative Yuan passed, cut or froze, every special act and supplementary budget, and how much the ministry actually spent.">
+<link rel="icon" type="image/png" href="../../shared/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../shared/css/tsm.css">
+<link rel="stylesheet" href="../../shared/css/tsm-site.css">
+<link rel="stylesheet" href="../../shared/css/motion.css">
+<link rel="stylesheet" href="budget.css">
+</head>
+<body>
+<div class="tsm-mast" id="tsm-mast">
+<div class="tsm-mast-in">
+  <a class="tsm-mast-logo" href="https://tsm.schar.gmu.edu/"><img src="../../shared/assets/tsm-logo.png" alt="" width="72" height="72"><span>Taiwan<br>Security<br>Monitor</span></a>
+  <div class="tsm-mast-site"><a href="../../">Taiwan Security Monitor</a><span>Interactive maps, models and wargames</span></div>
+  <a class="tsm-mast-back" href="https://tsm.schar.gmu.edu/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M11.6 5.6 7.2 10l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Taiwan Security Monitor main site</span></a>
+</div>
+<div class="tsm-mast-nav"><div class="tsm-mast-nav-in" id="tsm-mast-bar">
+  <a class="tsm-mast-home" href="https://tsm.schar.gmu.edu/" aria-label="Taiwan Security Monitor home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.5 9.3l1.2 1.4L4 9.6V17.5h4.6v-5h2.8v5H16V9.6l1.3 1.1 1.2-1.4z" fill="currentColor"/></svg></a>
+  <a class="tsm-mast-cur" href="../../">TSM Interactive</a>
+</div></div>
+</div>
+<header id="tsm-head"></header>
+
+<section class="headline" aria-label="Budget summary">
+  <div class="counter">
+    <p class="eyebrow" id="big-eyebrow">Defense budget</p>
+    <p class="big"><span class="num" id="big-total">…</span></p>
+    <p class="fine" id="big-sub"></p>
+  </div>
+  <dl class="tiles" id="tiles"></dl>
+</section>
+
+<main class="layout">
+  <div class="stage">
+    <div class="card chartcard">
+      <div class="chart-h">
+        <div>
+          <p class="eyebrow" id="bars-title">Proposed and enacted, by fiscal year</p>
+          <p class="fine" id="bars-sub">Left bar of each pair: the cabinet's proposal. Right bar: what the Legislative Yuan enacted. Hatched: not yet enacted or not found.</p>
+        </div>
+        <div class="ctl-row">
+          <div class="seg" role="group" aria-label="Currency">
+            <button type="button" class="btn" data-cur="ntd" aria-pressed="true">NT$</button>
+            <button type="button" class="btn" data-cur="usd" aria-pressed="false">US$</button>
+          </div>
+        </div>
+      </div>
+      <ul class="legend" aria-label="Chart legend">
+        <li><i class="lg-reg"></i>Annual MND budget</li>
+        <li><i class="lg-spec"></i>Special budgets</li>
+        <li><i class="lg-supp"></i>Supplementary</li>
+        <li><i class="lg-pend"></i>Not enacted / not found</li>
+      </ul>
+      <div class="barsbox" id="barsbox">
+        <svg id="bars" role="group" aria-label="Taiwan defense budget by fiscal year, proposed and enacted. Each year is a button."></svg>
+        <div class="tooltip" id="tip" hidden></div>
+      </div>
+      <p class="fine bars-read" id="bars-read" aria-live="polite"></p>
+    </div>
+
+    <div class="card chartcard" id="ledgercard">
+      <div class="chart-h">
+        <div>
+          <p class="eyebrow">Ledger: budget lines and special acts</p>
+          <p class="fine" id="ledger-sub"></p>
+        </div>
+        <label class="sortl">Sort
+          <select id="sort">
+            <option value="start">Start year</option>
+            <option value="amount">Amount</option>
+            <option value="exec">Execution rate</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="kinds" role="group" aria-label="Filter by type"></div>
+      <div class="chips" id="statuses" role="group" aria-label="Filter by status"></div>
+      <div class="tablewrap ledger-wrap">
+        <table class="ledger" id="ledger">
+          <caption class="sr">Budget lines. Select a row for its record and sources.</caption>
+          <thead><tr>
+            <th scope="col">Line</th><th scope="col">Years</th><th scope="col">Status</th>
+            <th scope="col" class="r">Proposed</th><th scope="col" class="r">Enacted</th><th scope="col" class="r">Paid in year</th><th scope="col">Src</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card chartcard" id="execcard">
+      <div class="chart-h">
+        <div>
+          <p class="eyebrow">Execution: did the ministry spend it?</p>
+          <p class="fine">Share of each year's budget actually paid out that year, from the DGBAS central government final accounts (中央政府總決算). "Committed" adds money carried over to the next year (保留數). Computed by TSM; the Legislative Yuan Budget Center's own rate is shown where it states one.</p>
+        </div>
+      </div>
+      <div class="execbox" id="execbox">
+        <svg id="exec" role="img" aria-label="Defense budget execution rates by fiscal year"></svg>
+      </div>
+      <ul class="findings" id="findings" aria-label="Findings on programs"></ul>
+      <details class="exdet"><summary>Year-by-year table: budget, paid, carried over</summary>
+      <div class="tablewrap"><table class="exect" id="exect"><caption class="sr">Execution by fiscal year</caption><thead><tr>
+        <th scope="col">FY</th><th scope="col">Budget</th><th scope="col" class="r">Available</th><th scope="col" class="r">Paid</th><th scope="col" class="r">Carried over</th><th scope="col" class="r">Paid in year</th><th scope="col" class="r">Committed</th><th scope="col">Src</th>
+      </tr></thead><tbody></tbody></table></div></details>
+    </div>
+
+    <div class="card chartcard" id="actionscard">
+      <div class="chart-h">
+        <div>
+          <p class="eyebrow">Legislative Yuan actions</p>
+          <p class="fine">Proposals, cuts, freezes (凍結), unfreezes, third readings and promulgations, newest first.</p>
+        </div>
+      </div>
+      <div class="chips" id="atypes" role="group" aria-label="Filter actions by type"></div>
+      <ol class="actions-l" id="actions"></ol>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Budget line details">
+    <div class="sec detail" id="detail" aria-live="polite"></div>
+    <div class="sec actions">
+      <button type="button" class="btn" id="copy-link">Copy link to this view</button>
+    </div>
+  </aside>
+</main>
+
+<section class="below" id="method">
+  <div class="col">
+    <h2>How to read it</h2>
+    <p>The tracker follows Taiwan's defense money through three stages. The <b>cabinet</b> (Executive Yuan) proposes the annual budget each August and any special or supplementary budget. The <b>Legislative Yuan</b> enacts it at third reading, often after cutting some lines and freezing others until the ministry reports back. The <b>National Audit Office</b> (審計部) audits the final accounts, which the Directorate-General of Budget, Accounting and Statistics (DGBAS) publishes each year: how much was actually paid out, carried over or left unspent.</p>
+    <p>The bar chart puts the three kinds of money side by side for each fiscal year (Taiwan's fiscal year is the calendar year): the Ministry of National Defense's share of the annual general budget (國防部主管), the yearly tranches of special budgets (特別預算) passed under special acts, and supplementary budgets (追加預算). The ledger lists each line with its status and sources; select a row for the full record. Where a U.S. Foreign Military Sales case is funded, the record links to the Arms Sales Backlog, which shows whether Washington has delivered.</p>
+    <h2 class="mt">Method &amp; sources</h2>
+    <div id="method-body"></div>
+    <h2 class="mt">How to cite</h2>
+    <p class="cite" id="cite"></p>
+  </div>
+  <div class="col">
+    <h2>Sources</h2>
+    <details class="srcdet"><summary id="srcsum">Every document cited</summary><ol class="src" id="srclist"></ol></details>
+    <h2 class="mt">Not found or not yet published</h2>
+    <ul class="src" id="gaps"></ul>
+  </div>
+</section>
+
+<footer id="tsm-foot"></footer>
+<script type="module">
+  import { mountChrome } from '../../shared/js/chrome.js';
+  mountChrome({ title: 'Taiwan Defense Budget Tracker', sub: 'Taiwan\'s defense money from proposal to spending: what the cabinet asked for, what the legislature passed, cut or froze, and what the ministry spent.', category: 'Live trackers' });
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

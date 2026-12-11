@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#f2f2ee"/>
+  <rect x="24" y="24" width="592" height="352" rx="8" fill="#fbfbf8" stroke="#d3d6cd"/>
+  <g>
+    <rect x="60" y="62" width="250" height="26" rx="4" fill="#2c6d8a" opacity=".55"/>
+    <rect x="60" y="100" width="92" height="26" rx="4" fill="#0c8474" opacity=".8"/>
+    <rect x="60" y="138" width="50" height="26" rx="4" fill="#6a4fb5"/>
+    <rect x="60" y="176" width="20" height="26" rx="4" fill="#a1487a"/>
+    <rect x="60" y="214" width="16" height="26" rx="4" fill="#e8753a"/>
+    <rect x="60" y="260" width="64" height="26" rx="4" fill="#033303"/>
+    <path d="M60 250H310" stroke="#d3d6cd" stroke-width="2" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect x="360" y="62" width="220" height="34" rx="4" fill="#e7e9e1"/>
+    <rect x="372" y="74" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="418" y="74" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="464" y="74" width="40" height="10" rx="2" fill="#d3d6cd"/><rect x="510" y="74" width="40" height="10" rx="2" fill="#d3d6cd"/>
+    <rect x="360" y="110" width="220" height="34" rx="4" fill="#e7e9e1"/>
+    <rect x="372" y="122" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="418" y="122" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="464" y="122" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="510" y="122" width="40" height="10" rx="2" fill="#e8753a"/>
+    <rect x="360" y="158" width="220" height="34" rx="4" fill="#e7e9e1"/>
+    <rect x="372" y="170" width="40" height="10" rx="2" fill="#6a4fb5"/><rect x="418" y="170" width="40" height="10" rx="2" fill="#d3d6cd"/><rect x="464" y="170" width="40" height="10" rx="2" fill="#d3d6cd"/><circle cx="560" cy="175" r="7" fill="#033303"/>
+  </g>
+  <g>
+    <rect x="360" y="226" width="120" height="16" rx="3" fill="#1b4fd4"/><rect x="480" y="226" width="100" height="16" rx="3" fill="#b3261e"/>
+  </g>
+  <text x="360" y="300" font-family="Georgia, serif" font-weight="700" font-size="30" fill="#14201a">Taiwan</text>
+  <text x="360" y="338" font-family="Georgia, serif" font-weight="700" font-size="30" fill="#14201a">in Congress</text>
+</svg>

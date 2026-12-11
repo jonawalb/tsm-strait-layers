@@ -1,0 +1,130 @@
+/* U.S. Security Assistance to Taiwan. Built on shared/css/tsm.css tokens only. */
+
+/* Stat strip */
+.headline { max-width: 1400px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 8px; }
+.tiles { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tiles > div { background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--rule); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tiles .t-auth { border-top-color: var(--faint); } .tiles .t-app { border-top-color: var(--c1); }
+.tiles .t-ann { border-top-color: var(--c2); } .tiles .t-del { border-top-color: var(--accent); }
+.tiles dt { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tiles dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.1; }
+.tiles .t-del dd { color: var(--accent); }
+.tiles small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.tiles button { all: unset; cursor: pointer; color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.tiles button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 1020px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Chart cards */
+.chartcard { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chart-h { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start; }
+.chart-h > div:first-child { flex: 1 1 320px; min-width: 0; }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 5px; }
+.legend i { display: inline-block; width: 16px; height: 9px; border-radius: 2px; }
+.legend .lg-nr { border: 1.5px dashed var(--accent); background: transparent; }
+.seg { display: flex; }
+.seg .btn { border-radius: 0; font-size: 12.5px; padding: 6px 11px; }
+.seg .btn:first-child { border-radius: 3px 0 0 3px; }
+.seg .btn:last-child { border-radius: 0 3px 3px 0; margin-left: -1px; }
+.fnbox, .tlbox { position: relative; }
+#funnel, #timeline { display: block; width: 100%; height: auto; }
+.tooltip .tt-row { display: block; font-size: 12px; margin-top: 3px; padding-left: 8px; border-left: 2px solid var(--rule); }
+
+/* Funnel */
+.fn-fy { font: 700 16px var(--display); fill: var(--ink); }
+.fn-note { font: 12px var(--body); fill: var(--muted); }
+.fn-lab { font: 600 11.5px var(--body); fill: var(--muted); letter-spacing: .02em; }
+.fn-track { fill: var(--chip); }
+.fn-seg { cursor: pointer; }
+.fn-seg .fn-bar { stroke: var(--panel); stroke-width: 1; }
+@media (hover: hover) { .fn-seg:hover .fn-bar { opacity: .82; } }
+.fn-seg .fn-bar.on { stroke: var(--ink); stroke-width: 2; }
+.fn-seg:focus-visible { outline: none !important; }
+.fn-seg:focus-visible .fn-bar { stroke: var(--focus); stroke-width: 3; }
+.fn-val { font: 500 12px var(--mono); fill: var(--ink); }
+.fn-val.muted { fill: var(--muted); }
+.fn-nr { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fn-nrt { font: 600 11.5px var(--body); fill: var(--accent); }
+
+/* Timeline */
+.tl-fy rect { fill: var(--chip); }
+.tl-fy text, .tl-axis text { font: 11px var(--mono); fill: var(--faint); }
+.tl-axis line { stroke: var(--rule); }
+.tl-admin line { stroke: var(--muted); stroke-dasharray: 3 3; }
+.tl-admin text { font: 600 10.5px var(--body); fill: var(--muted); }
+.tl-lane line { stroke: var(--rule); }
+.tl-lane > text { font: 600 11.5px var(--body); fill: var(--muted); }
+.tl-none { font: italic 12px var(--body); fill: var(--accent); }
+.tl-dot { cursor: pointer; }
+.tl-dot circle { stroke: var(--panel); stroke-width: 1.5; fill-opacity: .9; }
+.tl-dot .tl-nil { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+.tl-dot.on circle, .tl-dot.on .tl-nil { stroke: var(--ink); stroke-width: 2.5; }
+.tl-dot:focus-visible { outline: none !important; }
+.tl-dot:focus-visible circle, .tl-dot:focus-visible .tl-nil { stroke: var(--focus); stroke-width: 3; }
+
+/* Panel */
+.choices.st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choices.st button small { display: block; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.progs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.progs button { text-align: left; padding: 6px 8px 6px 10px; border: 1px solid var(--rule); border-left-width: 4px; background: transparent; border-radius: 3px; cursor: pointer; font-size: 12.5px; line-height: 1.2; }
+.progs button[aria-pressed="true"] { background: var(--blue-soft); border-color: var(--blue); }
+@media (hover: hover) { .progs button:hover { border-color: var(--muted); } }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.sortl { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.sortl.grow { flex: 1 1 160px; }
+.sortl select, .sortl input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 5px 6px; min-width: 0; }
+.sortl input { flex: 1; width: 100%; }
+.actions { flex-direction: row; flex-wrap: wrap; }
+
+/* Detail */
+.detail h3 { margin: 0; font-size: 21px; line-height: 1.15; }
+.detail .meta { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.detail .money { margin: 0; font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.05; }
+.detail .money small { display: block; font-family: var(--body); font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.detail .mono { font-family: var(--mono); font-size: 11.5px; }
+.detail .blurb { font-size: 13px; margin: 0; }
+.detail .status-t { font-size: 13px; margin: 0; padding: 8px 10px; background: var(--chip); border-radius: 3px; }
+.detail .status-t b { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; }
+.src-l { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+.badge { font-family: var(--mono); font-size: 10.5px; padding: 0 6px; border-radius: 9px; border: 1px solid currentColor; white-space: nowrap; }
+.badge.t-primary { color: var(--good); } .badge.t-CRS { color: var(--blue); } .badge.t-press { color: var(--warn); }
+.pill.st-auth { color: var(--muted); } .pill.st-app { color: var(--c1); } .pill.st-ann { color: var(--c2); } .pill.st-del { color: var(--accent); }
+
+/* Ledger */
+.ledger { max-width: 1400px; margin: 24px auto 0; display: flex; flex-direction: column; gap: 6px; }
+.ledger h2 { font-weight: 700; font-size: 24px; margin: 0; }
+.ledger .fine { max-width: 100ch; }
+.ledger-t th[scope="row"] { font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: 12.5px; color: var(--ink); min-width: 220px; }
+.ledger-t small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.ledger-t td.d { white-space: nowrap; font-family: var(--mono); font-size: 11.5px; }
+.ledger-t .fy { display: block; color: var(--faint); }
+.ledger-t td.amt { min-width: 130px; }
+.ledger-t td.amt b { font-size: 13px; }
+.ledger-t td.stt { min-width: 200px; font-size: 12px; }
+.ledger-t td.srcs { font-size: 11.5px; white-space: nowrap; }
+.ledger-t tr.on > * { background: var(--blue-soft); }
+.pdot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+.rowbtn { all: unset; cursor: pointer; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.rowbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .rowbtn:hover { text-decoration-color: var(--ink); } }
+.ledger .tsm-export { margin-top: 4px; }
+.below h2.mt { margin-top: 22px; }
+
+/* Phones: the ledger becomes one card per row. */
+@media (max-width: 700px) {
+  .ledger-t thead { display: none; }
+  .ledger-t, .ledger-t tbody, .ledger-t tr { display: block; }
+  .ledger-t tr { border-bottom: 1px solid var(--rule); padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+  .ledger-t tr > * { display: block; border: 0; padding: 0; min-width: 0 !important; }
+  .ledger-t th[scope="row"] { grid-column: 1 / -1; order: -1; }
+  .ledger-t td.d { order: -2; grid-column: 1 / -1; white-space: normal; }
+  .ledger-t td.d .fy { display: inline; margin-left: 6px; }
+  .ledger-t td.amt, .ledger-t td.stt, .ledger-t td.srcs { grid-column: 1 / -1; }
+  .ledger-t td.srcs { white-space: normal; }
+  .ledger-t td.srcs br { display: none; }
+  .ledger-t td.srcs a { margin-right: 10px; }
+}
+@media (max-width: 600px) {
+  .tiles dd { font-size: 22px; }
+  .progs, .choices.st { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
