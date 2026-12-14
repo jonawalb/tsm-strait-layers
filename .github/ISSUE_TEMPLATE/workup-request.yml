@@ -1,0 +1,19 @@
+name: Weapons workup request
+description: Request a sourced weapons inventory for one battle. Issues are public.
+title: "Workup: <battle, place, dates>"
+labels: ["workup-request"]
+body:
+  - type: input
+    id: battle
+    attributes: {label: "Battle name, place and dates"}
+    validations: {required: true}
+  - type: input
+    id: sides
+    attributes: {label: Sides, description: "Forces involved on each side"}
+  - type: input
+    id: dates
+    attributes: {label: Dates, description: "Date range of the battle"}
+  - type: textarea
+    id: paragraph
+    attributes: {label: "Battle paragraph (who fought and with what weapons)", description: "Paste the description to verify. Everything in this issue is public; the finished file is posted here as a public link."}
+    validations: {required: true}
