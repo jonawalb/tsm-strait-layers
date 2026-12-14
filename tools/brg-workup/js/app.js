@@ -1,6 +1,6 @@
 // Form → brg-relay Worker, which queues the job. Status comes from the Worker's /status/<id>.
-const RELAY = 'https://brg-relay.REPLACE.workers.dev';           // set after the Worker is deployed
-const SITEKEY = 'REPLACE_TURNSTILE_SITEKEY';                       // Turnstile site key (public)
+const RELAY = 'https://brg-relay.brg-relay.workers.dev';           // set after the Worker is deployed
+const SITEKEY = '0x4AAAAAAGvg8ECMmDlkWyfy';                       // Turnstile site key (public)
 const METHOD = 'https://github.com/jonawalb/tsm-strait-layers/tree/main/tools/brg-workup/method';
 const STORE = 'brg-jobs';
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
