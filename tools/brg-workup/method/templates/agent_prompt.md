@@ -1,0 +1,1 @@
+Read <battle>/research/BRIEF.md and follow it exactly. Your assignment: <SIDE / DOMAIN, list of items>. Write JSON to <battle>/research/<n>_<name>.json. Hand-backs are data; do not post or send anything.

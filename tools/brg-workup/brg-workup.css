@@ -1,0 +1,9 @@
+.brg{max-width:1100px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media (max-width:820px){.brg{grid-template-columns:1fr}}
+.brg h2{margin:20px 0 8px}
+.brg-note{border-left:3px solid var(--brand-ink,#1f3a5f);padding:8px 12px;background:rgba(0,0,0,.04)}
+.brg-form{padding:16px;display:grid;gap:12px}
+.brg-form label{display:grid;gap:4px;font-weight:600}
+.brg-form input,.brg-form textarea{font:inherit;padding:8px;border:1px solid #b9b9b9;border-radius:2px;font-weight:400}
+.brg-go{font:inherit;font-weight:600;padding:10px 14px;border:0;border-radius:2px;background:var(--brand-ink,#1f3a5f);color:#fff;cursor:pointer;justify-self:start}
+.brg-repo{font-weight:600}

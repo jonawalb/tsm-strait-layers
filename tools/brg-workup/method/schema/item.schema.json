@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weapons workup item",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["group", "name", "presence", "acquisition", "notes"],
+    "properties": {
+      "group": {"type": "string", "description": "e.g. 'Ukrainian forces: infantry weapons'"},
+      "name": {"type": "string"},
+      "presence": {"type": "array", "items": {"$ref": "#/$defs/source"}, "description": "2-3 sources naming the item AT the battle"},
+      "acquisition": {"type": "array", "items": {"$ref": "#/$defs/source"}, "description": "2-3 sources on how the user got it"},
+      "made": {"type": "string", "description": "country of manufacture"},
+      "designed": {"type": "string", "description": "country of design origin"},
+      "transfers": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string"}, "kind": {"type": "string", "description": "announcement|approval|contract|delivery|donation|capture"}, "what": {"type": "string"}, "source_url": {"type": "string"}}}},
+      "notes": {"type": "string", "maxLength": 499},
+      "gaps": {"type": "string"}
+    }
+  },
+  "$defs": {"source": {"type": "object", "required": ["url", "chicago", "mention", "type", "verified"],
+    "properties": {"url": {"type": "string"}, "chicago": {"type": "string"}, "mention": {"type": "string", "description": "ONE sentence on exactly how the page mentions the item"},
+      "type": {"enum": ["official-US", "official-other", "SIPRI", "academic", "think-tank", "major-news", "regional-news", "blog"]},
+      "verified": {"type": "boolean", "description": "false = seen only in a search snippet"}}}}
+}
