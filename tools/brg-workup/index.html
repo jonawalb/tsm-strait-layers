@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../shared/js/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRG Weapons Workup | Taiwan Security Monitor</title>
+<meta name="description" content="Request a sourced weapons workup for a battle: which weapons each side used, where they came from, and the evidence they were there.">
+<meta property="og:title" content="BRG Weapons Workup | Taiwan Security Monitor">
+<meta property="og:description" content="Request a sourced weapons workup for a battle, or run the open method yourself.">
+<link rel="icon" type="image/png" href="../../shared/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../shared/css/tsm.css">
+<link rel="stylesheet" href="../../shared/css/tsm-site.css">
+<link rel="stylesheet" href="../../shared/css/motion.css">
+<link rel="stylesheet" href="brg-workup.css">
+</head>
+<body>
+<div class="tsm-mast" id="tsm-mast">
+<div class="tsm-mast-in">
+  <a class="tsm-mast-logo" href="https://tsm.schar.gmu.edu/"><img src="../../shared/assets/tsm-logo.png" alt="" width="72" height="72"><span>Taiwan<br>Security<br>Monitor</span></a>
+  <div class="tsm-mast-site"><a href="../../">Taiwan Security Monitor</a><span>Interactive maps, models and wargames</span></div>
+  <a class="tsm-mast-back" href="https://tsm.schar.gmu.edu/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M11.6 5.6 7.2 10l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Taiwan Security Monitor main site</span></a>
+</div>
+<div class="tsm-mast-nav"><div class="tsm-mast-nav-in" id="tsm-mast-bar">
+  <a class="tsm-mast-home" href="https://tsm.schar.gmu.edu/" aria-label="Taiwan Security Monitor home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.5 9.3l1.2 1.4L4 9.6V17.5h4.6v-5h2.8v5H16V9.6l1.3 1.1 1.2-1.4z" fill="currentColor"/></svg></a>
+  <a class="tsm-mast-cur" href="../../">TSM Interactive</a>
+</div></div>
+</div>
+<header id="tsm-head"></header>
+<main class="brg">
+  <section class="brg-col">
+    <h2>What it does</h2>
+    <p>For one battle, the workup lists every weapon each side used, who made and designed it, how each user acquired it, the transfer dates, and the sources that place it at that battle. Each source carries a link, a Chicago citation and one sentence on how it mentions the item. Anything seen only in a search result is marked unverified.</p>
+    <h2>Request a workup</h2>
+    <p class="brg-note"><strong>Requests are for TSM analysts.</strong> A request is a GitHub issue, so you need a free GitHub account, and only requests from TSM analysts are run. Everything you type becomes public on GitHub, so leave out personal information. The finished file comes back as a link on the request.</p>
+    <form id="brg-form" class="card brg-form" novalidate>
+      <label>Battle, place and dates
+        <input name="battle" required placeholder="Battle of X, Country, Month Year"></label>
+      <label>Sides
+        <input name="sides" placeholder="Forces involved on each side"></label>
+      <label>Dates
+        <input name="dates" placeholder="Date range of the battle"></label>
+      <label>Battle paragraph (who fought and with what weapons)
+        <textarea name="paragraph" rows="8" required placeholder="Paste the description to verify"></textarea></label>
+      <p class="fine" id="brg-msg" role="status"></p>
+      <button type="submit" class="brg-go">Submit request on GitHub</button>
+    </form>
+  </section>
+  <section class="brg-col">
+    <h2>Run it yourself</h2>
+    <p>Anyone can use the method. The open method folder has the process, the research brief, the output schema and a script that builds the Word document. You run the research step with your own AI tool and web search, so there is no account or fee on this site.</p>
+    <p><a class="brg-repo" id="brg-repo" target="_blank" rel="noopener">View the method on GitHub</a></p>
+    <h2>Rules the method follows</h2>
+    <ul class="src">
+      <li>A page is opened before it is cited. Search-result-only sources are marked unverified.</li>
+      <li>Official records come first, then SIPRI and other transfer registers, war-college work, field-documentation groups and major news. Blogs and open-source aggregators are labelled extras. No Wikipedia.</li>
+      <li>Every date is labelled as announcement, approval, contract, delivery, donation or capture. A notification is not a delivery.</li>
+      <li>Where nothing ties a weapon to the battle, the workup says so instead of padding.</li>
+    </ul>
+  </section>
+</main>
+<footer id="tsm-foot"></footer>
+<script type="module">
+  import { mountChrome } from '../../shared/js/chrome.js';
+  mountChrome({ title: 'BRG Weapons Workup', sub: 'Request a sourced weapons workup for a battle, or run the open method yourself.', category: 'Research tools' });
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
