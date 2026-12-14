@@ -1,14 +1,16 @@
-// Form -> brg-relay Worker (queue in Cloudflare KV) -> Mac mini runner -> .docx served by the Worker. No GitHub.
-const RELAY = 'https://brg-relay.REPLACE.workers.dev';   // set after the Worker is deployed
+// Form → brg-relay Worker, which queues the job. Status comes from the Worker's /status/<id>.
+const RELAY = 'https://brg-relay.REPLACE.workers.dev';           // set after the Worker is deployed
 const SITEKEY = 'REPLACE_TURNSTILE_SITEKEY';                       // Turnstile site key (public)
-const METHOD = 'https://github.com/jonawalb/tsm-strait-layers' + '/tree/main/tools/brg-workup/method';
-const STORE = 'brg-requests';
+const METHOD = 'https://github.com/jonawalb/tsm-strait-layers/tree/main/tools/brg-workup/method';
+const STORE = 'brg-jobs';
+const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const form = document.getElementById('brg-form');
 const msg = document.getElementById('brg-msg');
 const box = document.getElementById('brg-status');
 const list = document.getElementById('brg-list');
 document.getElementById('brg-repo').href = METHOD;
+localStorage.removeItem('brg-requests'); // list from the earlier issue-number version
 
 let widget = null;
 function mountCaptcha() {
@@ -17,29 +19,40 @@ function mountCaptcha() {
 }
 mountCaptcha();
 
-const mine = () => JSON.parse(localStorage.getItem(STORE) || '[]');
-const remember = (n, battle) => localStorage.setItem(STORE, JSON.stringify([{ n, battle }, ...mine().filter((r) => r.n !== n)].slice(0, 20)));
+const mine = () => {
+  try { return JSON.parse(localStorage.getItem(STORE) || '[]').filter((r) => r && ID_RE.test(r.id)); } catch { return []; }
+};
+const remember = (id, battle) =>
+  localStorage.setItem(STORE, JSON.stringify([{ id, battle, at: new Date().toISOString() }, ...mine().filter((r) => r.id !== id)].slice(0, 20)));
 
-function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 async function statusOf(id) {
-  const r = await fetch(`${RELAY}/status/${id}`);
-  if (!r.ok) throw new Error('status');
+  const r = await fetch(`${RELAY}/status/${id}`, { cache: 'no-store' });
+  if (r.status === 404) return { status: 'missing' };
+  if (!r.ok) throw new Error('status ' + r.status);
   return r.json();
+}
+
+// Only accept download links that point back at the relay's own /file/ endpoint.
+function safeDownload(url, id) {
+  return url === `${RELAY}/file/${id}` ? url : null;
 }
 
 async function render() {
   const rs = mine();
   box.hidden = rs.length === 0;
-  list.innerHTML = rs.map((r) => `<li id="brg-r${esc(r.n)}"><strong>${esc(r.battle)}</strong> <span>(checking…)</span></li>`).join('');
+  list.innerHTML = rs.map((r) => `<li id="brg-r${r.id}"><strong>${esc(r.battle)}</strong> <span>(checking…)</span></li>`).join('');
   for (const r of rs) {
-    const span = document.getElementById('brg-r' + r.n).querySelector('span');
+    const span = document.getElementById('brg-r' + r.id).querySelector('span');
     try {
-      const j = await statusOf(r.n);
-      if (j.status === 'done' && j.download) span.innerHTML = `— <a href="${esc(j.download)}">Download the workup (.docx)</a>`;
-      else if (j.status === 'failed') span.textContent = '— the run failed. Submit it again.';
-      else if (j.status === 'queued') span.textContent = '— waiting to start. Runs take 10 to 60 minutes; this page checks every minute.';
-      else span.textContent = '— in progress. Runs take 10 to 60 minutes; this page checks every minute.';
+      const s = await statusOf(r.id);
+      const dl = s.status === 'done' && s.download ? safeDownload(s.download, r.id) : null;
+      if (dl) span.innerHTML = `— <a href="${esc(dl)}">Download the workup (.docx)</a>`;
+      else if (s.status === 'failed') span.textContent = '— could not be completed. Contact the TSM team.';
+      else if (s.status === 'missing') span.textContent = '— not found';
+      else if (s.status === 'claimed') span.textContent = '— in progress. Runs take 10 to 60 minutes; this page checks every minute.';
+      else span.textContent = '— received, waiting to start. This page checks every minute.';
     } catch { span.textContent = '— status unavailable right now'; }
   }
 }
@@ -55,10 +68,10 @@ form.addEventListener('submit', async (e) => {
   if (!payload.turnstileToken) { msg.textContent = 'Complete the check above the button.'; return; }
   msg.textContent = 'Sending…';
   try {
-    const r = await fetch(RELAY + '/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const r = await fetch(`${RELAY}/request`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.id) { msg.textContent = j.error || 'The request could not be sent.'; }
-    else { msg.textContent = 'Request received. It appears under Your requests below.'; remember(j.id, payload.battle); form.reset(); render(); }
+    if (!r.ok || !ID_RE.test(j.id || '')) { msg.textContent = j.error || 'The request could not be sent.'; }
+    else { msg.textContent = 'Request received.'; remember(j.id, payload.battle); form.reset(); render(); }
   } catch { msg.textContent = 'The request could not be sent. Check your connection and try again.'; }
   if (window.turnstile && widget !== null) window.turnstile.reset(widget);
 });
