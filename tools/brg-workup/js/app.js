@@ -78,3 +78,31 @@ form.addEventListener('submit', async (e) => {
 
 render();
 setInterval(render, 60000);
+
+// Shared library of finished workups (passcode-gated list from the relay).
+const libForm = document.getElementById('brg-lib-form');
+const libMsg = document.getElementById('brg-lib-msg');
+const libList = document.getElementById('brg-lib-list');
+async function loadLibrary(pass) {
+  libMsg.textContent = 'Loading…';
+  try {
+    const r = await fetch(`${RELAY}/library`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passcode: pass }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { libMsg.textContent = j.error || 'Could not load the list.'; libList.innerHTML = ''; return; }
+    const items = (j.items || []).filter((i) => ID_RE.test(i.id) && safeDownload(i.download, i.id));
+    libMsg.textContent = items.length ? '' : 'No completed workups yet.';
+    libList.innerHTML = items.map((i) => {
+      const day = String(i.done || '').slice(0, 10);
+      const meta = [i.sides, i.dates, day && 'finished ' + day].filter(Boolean).map(esc).join(' · ');
+      return `<li><strong>${esc(i.battle)}</strong> — <a href="${esc(i.download)}">Download (.docx)</a><br><span class="fine">${meta}</span></li>`;
+    }).join('');
+  } catch { libMsg.textContent = 'Could not load the list. Check your connection.'; }
+}
+libForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const pass = String(new FormData(libForm).get('libpass') || '').trim();
+  if (!pass) { libMsg.textContent = 'Enter the analyst passcode.'; return; }
+  sessionStorage.setItem('brg-pass', pass);
+  loadLibrary(pass);
+});
+if (sessionStorage.getItem('brg-pass')) loadLibrary(sessionStorage.getItem('brg-pass'));

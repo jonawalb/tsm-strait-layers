@@ -51,6 +51,17 @@
       <p class="fine" id="brg-msg" role="status"></p>
       <button type="submit" class="brg-go">Submit request</button>
     </form>
+    <div class="card brg-status" id="brg-lib">
+      <h2>Completed workups</h2>
+      <p class="fine">Every finished workup is kept here for TSM researchers. Enter the analyst passcode to see the list.</p>
+      <form id="brg-lib-form">
+        <label>Analyst passcode
+          <input name="libpass" type="password" maxlength="100" autocomplete="off"></label>
+        <button type="submit" class="brg-go">Show completed workups</button>
+      </form>
+      <p class="fine" id="brg-lib-msg" role="status"></p>
+      <ul id="brg-lib-list"></ul>
+    </div>
     <div id="brg-status" class="card brg-status" hidden>
       <h2>Your requests</h2>
       <ul id="brg-list"></ul>
