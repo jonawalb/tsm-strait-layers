@@ -35,19 +35,26 @@
     <h2>What it does</h2>
     <p>For one battle, the workup lists every weapon each side used, who made and designed it, how each user acquired it, the transfer dates, and the sources that place it at that battle. Each source carries a link, a Chicago citation and one sentence on how it mentions the item. Anything seen only in a search result is marked unverified.</p>
     <h2>Request a workup</h2>
-    <p class="brg-note"><strong>Requests are for TSM analysts.</strong> A request is a GitHub issue, so you need a free GitHub account, and only requests from TSM analysts are run. Everything you type becomes public on GitHub, so leave out personal information. The finished file comes back as a link on the request.</p>
+    <p class="brg-note"><strong>Requests are for TSM analysts</strong> and need the analyst passcode. The request is filed on GitHub for you; no account needed. Requests and results are public, so leave out personal information. The finished Word file appears below when it is ready.</p>
     <form id="brg-form" class="card brg-form" novalidate>
       <label>Battle, place and dates
-        <input name="battle" required placeholder="Battle of X, Country, Month Year"></label>
+        <input name="battle" required maxlength="200" placeholder="Battle of X, Country, Month Year"></label>
       <label>Sides
-        <input name="sides" placeholder="Forces involved on each side"></label>
+        <input name="sides" maxlength="200" placeholder="Forces involved on each side"></label>
       <label>Dates
-        <input name="dates" placeholder="Date range of the battle"></label>
+        <input name="dates" maxlength="100" placeholder="Date range of the battle"></label>
       <label>Battle paragraph (who fought and with what weapons)
-        <textarea name="paragraph" rows="8" required placeholder="Paste the description to verify"></textarea></label>
+        <textarea name="paragraph" rows="8" required maxlength="3000" placeholder="Paste the description to verify"></textarea></label>
+      <label>Analyst passcode
+        <input name="passcode" type="password" required maxlength="100" autocomplete="off"></label>
+      <div id="brg-captcha"></div>
       <p class="fine" id="brg-msg" role="status"></p>
-      <button type="submit" class="brg-go">Submit request on GitHub</button>
+      <button type="submit" class="brg-go">Submit request</button>
     </form>
+    <div id="brg-status" class="card brg-status" hidden>
+      <h2>Your requests</h2>
+      <ul id="brg-list"></ul>
+    </div>
   </section>
   <section class="brg-col">
     <h2>Run it yourself</h2>
@@ -67,6 +74,7 @@
   import { mountChrome } from '../../shared/js/chrome.js';
   mountChrome({ title: 'BRG Weapons Workup', sub: 'Request a sourced weapons workup for a battle, or run the open method yourself.', category: 'Research tools' });
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
