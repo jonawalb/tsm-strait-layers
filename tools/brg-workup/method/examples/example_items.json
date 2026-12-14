@@ -1,0 +1,17 @@
+[
+  {
+    "group": "Fictional state forces: infantry weapons",
+    "name": "Example rifle (made-up sample, not a real record)",
+    "presence": [
+      {"url": "https://example.org/battle-report", "chicago": "Example Author. \"Battle of Exampleville.\" Example News, January 1, 2000. https://example.org/battle-report.", "mention": "Names the \"Example rifle\" carried by the 1st Battalion in paragraph 3.", "type": "major-news", "verified": true}
+    ],
+    "acquisition": [
+      {"url": "https://example.org/transfer-notice", "chicago": "Example Ministry of Defence. \"Transfer notice 1999-01.\" Press release, December 1, 1999. https://example.org/transfer-notice.", "mention": "States that 500 rifles were delivered on December 1, 1999.", "type": "official-other", "verified": false}
+    ],
+    "made": "Exampleland",
+    "designed": "Exampleland",
+    "transfers": [{"date": "1999-12-01", "kind": "delivery", "what": "500 rifles", "source_url": "https://example.org/transfer-notice"}],
+    "notes": "Sample entry showing the format only. Replace with real research.",
+    "gaps": "Acquisition source not opened (UNVERIFIED)."
+  }
+]

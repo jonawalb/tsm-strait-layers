@@ -73,6 +73,8 @@ export const ALL_TOOLS = [
     blurb: 'Pick an allied Strait transit and see how the PLA answered in the days around it.' },
   { slug: 'strait-snapshot', sites: ['tsm'], cat: 'trackers', title: 'Strait Snapshot Live', status: 'live',
     blurb: 'The six monthly Strait Snapshot figures as live charts for any month of 2026.' },
+  { slug: 'brg-workup', sites: ['tsm'], cat: 'trackers', title: 'BRG Weapons Workup', status: 'live',
+    blurb: 'Request a sourced weapons workup for a battle: which weapons each side used, where they came from, and the evidence they were there.' },
   { slug: 'arms-backlog', sites: ['tsm'], cat: 'trackers', title: 'Arms Sales Backlog', status: 'live',
     blurb: 'Every U.S. arms sale Taiwan is still waiting for, from notification to delivery, with the backlog total over time.' },
   { slug: 'leadership-index', sites: ['tsm'], cat: 'trackers', title: 'Indo-Pacific Leadership Index', status: 'live',
