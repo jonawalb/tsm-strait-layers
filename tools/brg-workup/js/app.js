@@ -61,7 +61,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const d = new FormData(form);
   const get = (k) => String(d.get(k) || '').trim();
-  const payload = { battle: get('battle'), sides: get('sides'), dates: get('dates'), paragraph: get('paragraph'), passcode: get('passcode'),
+  const payload = { battle: get('battle'), paragraph: get('paragraph'), passcode: get('passcode'),
     turnstileToken: widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : '' };
   if (!payload.battle || !payload.paragraph) { msg.textContent = 'Battle and paragraph are required.'; return; }
   if (!payload.passcode) { msg.textContent = 'Enter the analyst passcode.'; return; }
