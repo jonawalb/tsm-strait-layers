@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../shared/js/gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japan's View: PLA Near Japan | Taiwan Security Monitor</title>
+<meta name="description" content="Every PLA Navy strait crossing that Japan's Joint Staff Office reported from 2021 to December 2026, mapped by strait and direction, set against Japan's own scramble and coast guard figures and Taiwan MND's daily counts.">
+<meta property="og:title" content="Japan's View: PLA Near Japan | Taiwan Security Monitor">
+<meta property="og:description" content="PLA Navy ships crossing Japan's straits, 2021 to 2026, from Japan's own releases, with scrambles and coast guard data.">
+<link rel="icon" type="image/png" href="../../shared/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../shared/css/tsm.css">
+<link rel="stylesheet" href="../../shared/css/tsm-site.css">
+<link rel="stylesheet" href="../../shared/css/motion.css">
+<link rel="stylesheet" href="japan-view.css">
+</head>
+<body>
+<div class="tsm-mast" id="tsm-mast">
+<div class="tsm-mast-in">
+  <a class="tsm-mast-logo" href="https://tsm.schar.gmu.edu/"><img src="../../shared/assets/tsm-logo.png" alt="" width="72" height="72"><span>Taiwan<br>Security<br>Monitor</span></a>
+  <div class="tsm-mast-site"><a href="../../">Taiwan Security Monitor</a><span>Interactive maps, models and wargames</span></div>
+  <a class="tsm-mast-back" href="https://tsm.schar.gmu.edu/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M11.6 5.6 7.2 10l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Taiwan Security Monitor main site</span></a>
+</div>
+<div class="tsm-mast-nav"><div class="tsm-mast-nav-in" id="tsm-mast-bar">
+  <a class="tsm-mast-home" href="https://tsm.schar.gmu.edu/" aria-label="Taiwan Security Monitor home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.5 9.3l1.2 1.4L4 9.6V17.5h4.6v-5h2.8v5H16V9.6l1.3 1.1 1.2-1.4z" fill="currentColor"/></svg></a>
+  <a class="tsm-mast-cur" href="../../">TSM Interactive</a>
+</div></div>
+</div>
+<header id="tsm-head"></header>
+
+<div class="timebar card">
+  <div class="tb-date">
+    <p class="eyebrow">Map and table show</p>
+    <p class="big-date" id="win" aria-live="polite">All months</p>
+    <p class="fine" id="asof"></p>
+  </div>
+  <div class="tb-stats">
+    <p><b class="num" id="count">0</b> strait crossings</p>
+    <p><b class="num" id="ships">0</b> ship-passages</p>
+    <p><b class="num" id="hulls">0</b> ships with hull numbers</p>
+  </div>
+  <div class="tb-controls">
+    <div class="tb-buttons">
+      <span class="span" role="group" aria-label="Time range" id="presets"></span>
+      <label class="rng">From <select id="from" aria-label="First month of the range"></select></label>
+      <label class="rng">to <select id="to" aria-label="Last month of the range"></select></label>
+    </div>
+    <div class="tb-buttons">
+      <button type="button" class="btn sm" id="whole" aria-pressed="true">Whole range</button>
+      <button type="button" class="btn solid" id="play" aria-pressed="false"><span aria-hidden="true">▶</span> Play</button>
+      <button type="button" class="btn" id="start-tour">Walkthrough</button>
+      <button type="button" class="btn" id="copy-link">Copy link</button>
+    </div>
+    <label class="slider tb-slider"><span class="sr">Show one month on the map</span>
+      <input type="range" id="slider" min="0" max="71" step="1" value="71">
+      <span class="ticks" id="ticks" aria-hidden="true"></span>
+    </label>
+  </div>
+</div>
+
+<main class="layout">
+  <div class="stage" id="stage">
+    <div class="card chart-card">
+      <div class="chart-h">
+        <p class="eyebrow">Monthly series on one time axis, each on its own scale</p>
+        <div class="series" id="series" role="group" aria-label="Series to show"></div>
+        <label class="tg tg-sm"><input type="checkbox" id="by-strait"><span class="sw"></span><span class="t">Split JSO ship-passages by strait</span></label>
+      </div>
+      <div class="chartwrap"><div class="chartscroll"><svg id="chart" role="img" aria-label="Small-multiple monthly charts: Japan JSO ship-passages, JASDF scrambles against Chinese aircraft, China Coast Guard ship-days near the Senkakus and Taiwan MND counts, with numbered event markers and dashed lines for JSO reporting changes"></svg></div><div class="tooltip" id="chart-tip" hidden></div></div>
+      <ul class="legend">
+        <li><i class="lg-ev"></i>Numbered event (hover or focus for detail; click to show that month)</li>
+        <li><i class="lg-ex"></i>PLA exercise around Taiwan</li>
+        <li><i class="lg-br"></i>R1–R5: JSO reporting change</li>
+        <li><i class="lg-part"></i>Partial month</li>
+        <li><i class="lg-b"></i>Before / <i class="lg-a"></i>after windows</li>
+      </ul>
+      <div id="event-list" class="event-list"></div>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Map of Japan's island chain from Taiwan to Hokkaido, with arrows at each strait showing how many PLA Navy crossings Japan reported in each direction"></svg>
+      <div class="tooltip" id="map-tip" hidden></div>
+      <p class="maphint">Arrows sit at each strait and point the way ships went. Thickness and the number show crossings in the window. Arrow positions are schematic.</p>
+    </div>
+  </div>
+  <aside class="panel" aria-label="What changed, filters, crossing detail and ship tracker">
+    <div class="sec ro-sec" id="readout" aria-live="polite"></div>
+    <div class="sec" id="filters"></div>
+    <div class="sec detail" id="detail" aria-live="polite"></div>
+    <div class="sec" id="hullbox"></div>
+    <div class="sec">
+      <label class="tg"><input type="checkbox" id="ep-toggle"><span class="sw"></span><span class="t">Carrier deployments and joint sailings<small>Positions Japan reported away from the straits, 2025–26 (diamonds)</small></span></label>
+      <div id="eps" class="eps"></div>
+    </div>
+    <div class="sec" id="activity"></div>
+  </aside>
+</main>
+
+<section class="below">
+  <div class="col">
+    <h2>How to read it</h2>
+    <p>Japan's Ministry of Defense Joint Staff Office (JSO) publishes a short release when its forces see Chinese navy ships pass through the straits and channels of Japan's island chain. Each release names the ships by class, says where they were first seen, and says which way they crossed. From mid-2022 it also gives hull numbers. This tool turns every such release from 2021 to December 15, 2026 into one row per crossing.</p>
+    <p>The charts at the top share one month axis. Each panel has its own scale, so compare the timing of rises and falls, not the heights across panels. "Ship-passages" counts each ship once per strait crossing; a crossing by three ships is three ship-passages. Hover a month for the numbers, click it to show that month on the map. Numbered circles mark events; dashed lines marked R1 to R5 mark changes in how JSO reports, which can move the counts without any change in PLA behavior.</p>
+    <p>"What changed" compares monthly means in the months before and after a split month you choose, set by default at November 2025, the month of Prime Minister Takaichi's Taiwan remarks. It shows that a series moved, not why.</p>
+    <p>On the map, each strait has two arrows, one for each direction. The number beside an arrow counts crossings in the window. Click an arrow to open its latest crossing. Pick a ship in the panel and numbered circles trace every crossing Japan reported for that hull.</p>
+    <h2 class="mt">All crossings</h2>
+    <p class="fine" id="table-note"></p>
+    <div class="tablewrap tall"><table>
+      <thead><tr><th>Date</th><th>Strait</th><th>Heading</th><th>Ships (class, hull)</th><th>Note</th><th>JSO release</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+  <div class="col">
+    <h2>Sources and method</h2>
+    <ul class="src">
+      <li><b>Crossings:</b> Japan Ministry of Defense, Joint Staff Office press releases on Chinese navy movements, January 1, 2021 to December 15, 2026, listed on the <a href="https://www.mod.go.jp/js/press/index.html" target="_blank" rel="noopener">JSO press index</a>. All 434 releases on PLA Navy movements in the window were opened and coded into one row per ship per passage; each row in the table links its release PDF, and its English edition where one exists. A separate reader checked 30 random rows against the PDFs (30 matched), and the 2025–26 rows agree ship for ship with this tool's earlier hand coding.</li>
+      <li><b>Counting rules:</b> one crossing is one group of ships passing one strait in one direction on one day, as one release reports it. Back-references ("the same ship that passed earlier") are not counted again. Carrier position tables and other sightings away from the straits are listed under "Other activity" and never counted. Class names are JSO's (NATO reporting names such as Luyang III and Jiangkai II). The Yonaguni passages are split into Yonaguni–Taiwan and Yonaguni–Iriomote from each release's wording. "Izu gaps" are JSO's passages between Sumisu and Torishima or Mikurajima and Hachijojima.</li>
+      <li><b>JASDF scrambles:</b> JSO monthly scramble releases (「月間緊急発進状況について」), April 2020 to November 2026, using the China column. Each month's figure comes from the March release of its fiscal year or from the <a href="https://www.mod.go.jp/js/pdf/2026/p20261211_06.pdf" target="_blank" rel="noopener">November 2026 release</a>; summed by quarter they match JSO's quarterly tables. JSO labels monthly figures preliminary; November 2026 is the latest. FY2026 releases drop the Taiwan column. Releases used: <span id="src-scr"></span>.</li>
+      <li><b>China Coast Guard near the Senkakus:</b> Japan Coast Guard, <a href="https://www.kaiho.mlit.go.jp/mission/senkaku/senkaku.html" target="_blank" rel="noopener">monthly reports</a> on China Coast Guard ships around the Senkaku Islands. The chart shows ship-days in the contiguous zone (each ship counted once per day it was present). Territorial-sea intrusions are counted in days, shown in the month tooltip. December 2026 runs to December 14.</li>
+      <li><b>Taiwan MND counts:</b> TSM daily data from Taiwan Ministry of National Defense reports, PLA aircraft and PLA Navy ships per 06:00 to 06:00 window, shown as a monthly mean per reporting day. Aircraft start in August 2022 and PLA Navy ships in August 2024; the series runs to <span id="mnd-asof"></span>.</li>
+      <li><b>Events:</b> a curated set of 20 from TSM's verified 2021–26 event timeline (low-confidence entries excluded). Each event lists its sources in the event list under the chart.</li>
+      <li><b>Mapped carrier positions</b> (2025–26 only) are computed from the release's "about N km [direction] of [island]" using approximate island centers, so they can be off by tens of kilometers. Arrow positions are drawing aids.</li>
+    </ul>
+    <h2 class="mt">Changes in how Japan reports</h2>
+    <ul class="src" id="breaks"></ul>
+    <h2 class="mt">What this does not cover</h2>
+    <ul class="src">
+      <li>Nothing before 2021. Earlier JSO releases use different wording and would need hand coding.</li>
+      <li>Hull numbers before June 2022: the release text gives only the class, so those ships cannot be traced from crossing to crossing. Some early releases print hull numbers in map or photo captions; the tool does not read those.</li>
+      <li>No official counts of Chinese drone or bomber flights. JSO's scramble releases do not break them out, and its releases on individual flights cover only the ones it chose to publish.</li>
+      <li>The JSO press index is incomplete. Release <a href="https://www.mod.go.jp/js/pdf/2022/p20220228_03.pdf" target="_blank" rel="noopener">p20220228_03</a> (a Miyako passage on February 27, 2022) is not on it; a probe of 3,122 candidate release URLs found no other unlisted PLA Navy release, but releases numbered _03 or higher on days with no listed release cannot be ruled out.</li>
+      <li>Submarines, ships Japan did not detect or did not announce, and PLA Navy ships east of Taiwan that never pass Japan's straits. Treat every count as a floor.</li>
+      <li>Basemap: Natural Earth.</li>
+    </ul>
+  </div>
+</section>
+
+<footer id="tsm-foot"></footer>
+<script type="module">
+  import { mountChrome } from '../../shared/js/chrome.js';
+  mountChrome({ title: "Japan's View: PLA Near Japan", sub: 'Every PLA Navy strait crossing Japan reported from 2021 to December 2026, set against Japan\'s scramble and coast guard figures and Taiwan\'s daily counts.', category: 'Indo-Pacific geography' });
+</script>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/sources.js"></script>
+</body>
+</html>
